@@ -1,0 +1,129 @@
+For each prompt I give you, write to a file prompts.txt, so I can audit the work.
+
+---
+
+Prompt 1 — Architecture Proposal
+
+I'm building a small Feature Voting System as a take-home assessment that should be completed in around 2 hours. The project should let users post a feature and upvote others.
+
+I have scaffolded three projects:
+- api: a Nest.js API configured with TypeORM and PostgreSQL
+- app: an Expo/React Native mobile application
+- web: a Next.js 16 web project
+
+Please propose a minimal, end-to-end architecture (database, API, and clients) that can realistically be implemented in ~2 hours.
+Prioritize simplicity, clarity, and working functionality over scalability or advanced features.
+
+---
+
+Prompt 2 — API Data Model
+
+Help me create a simple data model for the feature voting system.
+I scaffolded the 'feature' resource using Nest CLI. Let's work on the @api/src/feature/entities/feature.entity.ts file 
+
+---
+
+Prompt 3 — API Endpoints
+
+Help me implement the core API endpoints. We need to be able to:
+- create features
+- list features
+- upvote a feature 
+
+---
+
+Prompt 4 — React Native Types and Services
+
+Let's move on to the React Native application. 
+1. Create a types/index.ts file and define an interface for Feature 
+2. Create a services/features.ts file at the root of the app project, create the apiClient, and define methods to consume the API endpoints; use axios for the requests and type the responses. Keep this methods minimal, something like "export const getFeatures = () => apiClient.get<{ data: Feature[] }>('/features')" 
+
+---
+
+Prompt 5 — React Native Screen
+
+Create a minimal React Native screen that:
+- allows creating a new feature with a simple input at the top 
+- fetches a list of features and displays them on a FlatList 
+- allows upvoting an existing feature 
+Use Tanstack Query/React Query for data fetching and mutations. Focus on logic rather than styling. Use the methods at /services/features.ts for communication with the API 
+
+---
+
+Prompt 6 — React Native UI Improvements
+
+Please add a SafeAreaView to prevent content from getting cut. Also, remove the bottom tabs since we have only one page for the moment
+
+---
+
+Prompt 7 — Web Types and Services
+
+Let's work on the web project. Start by adding types/index,ts and services/features.ts, similar to what we did for the app project
+
+---
+
+Prompt 8 — Web Home Page
+
+Create a very simple home page with the same features as the mobile app. Fetch the features from the server using Next.js fetch 
+
+---
+
+Prompt 9 — API Validation
+
+Add a validation to the create service on the api project to prevent creating an empty feature 
+
+---
+
+Prompt 10 — Web Styling Improvements
+
+Let's adjust some styles on the web project to improve readability; there's not enough contrast between some texts and the background. The current background is a very light gray.
+1. Features titles should be black or close to black
+2. Input value and placeholder should be dark gray
+
+---
+
+Prompt 11 — README.md
+
+Help me add a simple README.md file at the root of the hands-on-challenge directory to explain:
+- The purpose and features of the app
+- The basic architecture
+- A simple guide on how to run the projects
+- How AI was used to implement the project 
+
+---
+
+Prompt 12 — API Pagination Guide
+
+I think I have time left to add pagination to the application. Let's go back to the API project. Create a step-by-step guide for adding pagination 
+
+---
+
+Prompt 13 — API Pagination Implementation
+
+Implement pagination for the get features controller. Don't update the app and web projects, focus only on api 
+
+---
+
+Prompt 14 — Client Pagination Support
+
+- Add the PaginatedResponse interface on types/index.ts for both the app and web projects. 
+ - Update the response type on the services/features.ts files to reflect that the response is paginated.
+- Update the main UI files to use the data of the response for rendering the features. Don't implement page changes yet
+
+---
+
+Prompt 15 — Pagination Parameters
+
+Add parameters to the getFeatures functions to handle page and limit. Make 5 the default limit
+
+---
+
+Prompt 16 — Pagination UI
+
+Implement simple pagination buttons for both the app and the web projects
+
+---
+
+Prompt 17 — README Updates
+
+Please update the README.md to reflect that pagination was added. Also, add a trade-offs section to mention that the implementation was kept simple and authentication was not implemented given the time limitations and scope of the assessment.
